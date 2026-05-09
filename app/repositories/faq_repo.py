@@ -1,0 +1,22 @@
+from app.models.domain import FaqKb
+from app.extensions import db
+
+
+class FaqRepository:
+    @staticmethod
+    def get_all():
+        return FaqKb.query.all()
+
+    @staticmethod
+    def get_by_id(faq_id):
+        return FaqKb.query.get(faq_id)
+
+    @staticmethod
+    def create(faq):
+        db.session.add(faq)
+        db.session.flush()
+        return faq
+
+    @staticmethod
+    def delete(faq):
+        db.session.delete(faq)
