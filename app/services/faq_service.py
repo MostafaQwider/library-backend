@@ -65,3 +65,10 @@ class FaqService:
             raise ValueError("FAQ not found")
         FaqRepository.delete(faq)
         db.session.commit()
+
+    @staticmethod
+    def search_faq_by_question(question):
+        faq = FaqRepository.find_by_question(question)
+        if not faq:
+            raise ValueError("Answer not found for the given question")
+        return faq.answer

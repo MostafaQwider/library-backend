@@ -9,7 +9,7 @@ def create_app(config_class=Config):
     app.config.from_object(config_class)
 
     # Enable CORS
-    CORS(app, resources={r"/api/*": {"origins": "http://localhost:5173"}}, supports_credentials=True)
+    CORS(app, resources={r"/api/*": {"origins": ["http://localhost:5173", "http://localhost:5174"]}}, supports_credentials=True)
 
     db.init_app(app)
     bcrypt.init_app(app)

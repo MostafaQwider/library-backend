@@ -49,3 +49,15 @@ def delete_faq(id):
         return jsonify({"success": True, "message": "FAQ deleted", "data": {}})
     except ValueError as e:
         return jsonify({"success": False, "message": str(e), "data": {}}), 404
+
+@faq_bp.route('/search', methods=['GET'])
+def search_faq():
+    question = request.args.get('question')
+    if not question:
+        return jsonify({"success": False, "message": "Question parameter is required", "data": {}}), 400
+        
+    try:
+        answer = FaqService.search_faq_by_question(question)
+        return jsonify({"success": True, "message": "Answer found", "data": {"answer": answer}})
+    except ValueError as e:
+        return jsonify({"success": False, "message": str(e), "data": {}}), 404

@@ -20,3 +20,7 @@ class FaqRepository:
     @staticmethod
     def delete(faq):
         db.session.delete(faq)
+
+    @staticmethod
+    def find_by_question(question):
+        return FaqKb.query.filter(FaqKb.question.ilike(f'%{question}%')).first()
